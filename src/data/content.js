@@ -7,10 +7,44 @@ export const LINKS = {
 };
 
 export const CUOTA = 38000;
-export const SOCIOS_MORA = 1200;
+export const SOCIOS_MORA = 275;
 export const INVERSION = 950000;
-export const SOCIOS_ACTUALES = 5100;
+export const SOCIOS_ACTUALES = 2595;
 export const META_CD = 10000;
+
+/** Datos oficiales del Reporte de Socios — Fin de año 2026 (Dpto. de Socios). */
+export const REPORTE_DIC_2026 = {
+  evolucion: [
+    { mes: 'Septiembre', socios: 3563, variacion: 'Base' },
+    { mes: 'Octubre', socios: 3252, variacion: '-311 (-8,7%)' },
+    { mes: 'Noviembre', socios: 3010, variacion: '-242 (-7,4%)' },
+    { mes: 'Diciembre', socios: 2595, variacion: '-415 (-13,8%)' },
+  ],
+  resumenDic: { altas: 4, bajas: 90, variacionNetaNovDic: -86, caidaSepDic: '-27,2% (-968 socios)' },
+  canales: [
+    { nombre: 'Débito automático', dic: '88,5%', sep: '64,3%', var: '+24,2 p.p.' },
+    { nombre: 'Portal online', dic: '8,6%', sep: '21,1%', var: '-12,5 p.p.' },
+    { nombre: 'Sede social', dic: '3,0%', sep: '14,6%', var: '-11,6 p.p.' },
+  ],
+  formasPago: [
+    { nombre: 'Tarjeta de Crédito', dic: '96,9%', sep: '86,0%', var: '+10,9 p.p.' },
+    { nombre: 'Mercado Pago', dic: '2,2%', sep: '7,3%', var: '-5,1 p.p.' },
+    { nombre: 'Efectivo', dic: '0,8%', sep: '5,6%', var: '-4,8 p.p.' },
+    { nombre: 'Tarjeta de Débito', dic: '0,2%', sep: '1,0%', var: '-0,8 p.p.' },
+  ],
+  morosidad: {
+    octubre: { deudores: 298, base: 3138, pct: '9,50%' },
+    finAnio: { deudores: 275, base: 2939, pct: '9,36%', var: '-0,14 p.p.' },
+    porCategoria: [
+      { cat: 'Activos (> $100.000)', oct: 118, dic: 135 },
+      { cat: 'Damas (> $100.000)', oct: 74, dic: 61 },
+      { cat: 'Infantiles (> $30.000)', oct: 46, dic: 35 },
+      { cat: 'Cadetes (> $70.000)', oct: 40, dic: 32 },
+      { cat: 'Jubilados (> $70.000)', oct: 15, dic: 12 },
+      { cat: 'Socios a distancia (> $70.000)', oct: 5, dic: 0 },
+    ],
+  },
+};
 
 /** Target share of members in arrears that adopt automatic debit (%), and what it yields. */
 export const META_ADHESION = 50;
@@ -21,16 +55,16 @@ export const RECUPERO_MENSUAL = META_RECUPERO * CUOTA;
 export const millones = (n) => `$${(n / 1e6).toLocaleString('es-AR', { maximumFractionDigits: 1 })}M`;
 
 export const headlineStats = [
-  { label: 'Socios activos', value: '5.100', tone: 'white' },
-  { label: 'Mora (1-5 meses)', value: '1.200', tone: 'gold' },
-  { label: 'Meta campaña', value: '1.100', tone: 'gold' },
+  { label: 'Socios activos (Dic)', value: '2.595', tone: 'white' },
+  { label: 'Mora (+3 meses)', value: '275 (9,36%)', tone: 'gold' },
+  { label: 'Débito automático', value: '88,5%', tone: 'gold' },
   { label: 'Meta CD', value: '10.000', tone: 'mint' },
 ];
 
 export const problems = [
-  ['Dependencia del pago presencial', 'Muchos socios creían que solo podían abonar yendo físicamente en horario comercial.'],
-  ['Baja adhesión al débito automático', 'Menos del 25% del padrón estaba adherido a débito automático, generando mora por simple olvido.'],
-  ['Falta de seguimiento 1 a 1', 'Al acumularse 2 o 3 cuotas sin pagar, no existía un contacto cercano con facilidades de pago web.'],
+  ['Caída de la masa societaria (-27,2% Sep→Dic)', 'Se pasó de 3.563 socios en septiembre a 2.595 en diciembre (-968), con solo 4 altas y 90 bajas en el último mes.'],
+  ['Bajas por mora prolongada y fin de torneo', 'Liquidación de grupos familiares con más de 6 meses de deuda y desvinculación tras el cierre del Torneo de Primera División.'],
+  ['275 socios con +3 meses de deuda (9,36%)', 'Aunque el débito automático creció a 88,5% (96,9% con tarjeta de crédito), todavía hay 275 socios comprometidos sin seguimiento 1 a 1.'],
 ];
 
 export const solutions = [
@@ -116,7 +150,7 @@ export const forms = [
   },
   {
     n: 4,
-    badge: 'Mora 1 a 5 meses (1.200 socios)',
+    badge: 'Mora +3 meses (275 socios)',
     title: 'Regularización y Medios de Pago Web',
     desc: 'Permite al socio con cuotas pendientes adherirse al débito automático web ($38.000 con 1er mes gratis) o solicitar un plan de facilidades en cuotas sin perder su antigüedad ni su número de socio.',
     href: LINKS.formDeudores,

@@ -39,7 +39,7 @@ export default function Inicio({ onNavigate }) {
   return (
     <div className="space-y-8">
       <PageHero chip="Panel general" title="Centro Estratégico de Socios">
-        Todo lo que necesita el equipo para pasar de <strong className="text-white">5.100 a 10.000 socios</strong>: el diagnóstico y el
+        Todo lo que necesita el equipo para pasar de <strong className="text-white">2.595 a 10.000 socios</strong>: el diagnóstico y el
         plan, las herramientas para contactar a cada socio y el material de comunicación. Empezá por una tarea o recorré las secciones.
       </PageHero>
 
