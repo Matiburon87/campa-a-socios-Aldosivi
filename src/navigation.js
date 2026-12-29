@@ -1,5 +1,18 @@
 import { lazy } from 'react';
-import { BarChart3, ClipboardList, Compass, Film, Gauge, House, Megaphone, MessageCircle, Target, Wrench } from 'lucide-react';
+import {
+  BarChart3,
+  ClipboardList,
+  Compass,
+  Database,
+  Film,
+  Gauge,
+  House,
+  Megaphone,
+  MessageCircle,
+  PieChart,
+  Target,
+  Wrench,
+} from 'lucide-react';
 
 /**
  * Each section is its own chunk. `load` is kept so a section can be prefetched
@@ -27,6 +40,12 @@ export const GROUPS = [
     label: 'Comunicación',
     icon: Megaphone,
     blurb: 'Material listo para producir y publicar.',
+  },
+  {
+    id: 'datos',
+    label: 'Datos & BD',
+    icon: Database,
+    blurb: 'Resultados con gráficos, Supabase y Google Sheets.',
   },
 ];
 
@@ -95,6 +114,22 @@ export const SECTIONS = [
     icon: Megaphone,
     desc: 'Copys para redes y gacetilla de prensa listos para copiar.',
     Component: lazySection(() => import('./tabs/Prensa.jsx')),
+  },
+  {
+    id: 'resultados',
+    group: 'datos',
+    label: 'Resultados & Gráficos',
+    icon: PieChart,
+    desc: 'Respuestas de encuestas en gráficos de barras y torta, más exportación CSV.',
+    Component: lazySection(() => import('./tabs/Resultados.jsx')),
+  },
+  {
+    id: 'integraciones',
+    group: 'datos',
+    label: 'Supabase & Sheets',
+    icon: Database,
+    desc: 'Credenciales de Supabase, acceso directo al panel y sincronización con Google Sheets.',
+    Component: lazySection(() => import('./tabs/Integraciones.jsx')),
   },
 ];
 
