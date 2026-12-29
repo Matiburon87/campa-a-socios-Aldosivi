@@ -17,7 +17,7 @@ export function rich(text) {
 const plain = (t) => (typeof t === 'string' ? t : t.title).replace(/\*\*/g, '');
 
 
-function npsInfo(v) {
+export function npsInfo(v) {
   if (v === null) return null;
   if (v <= 6) return { label: 'Detractor', action: 'Activar llamado personal', cls: 'bg-red-50 text-red-800 border-red-200' };
   if (v <= 8) return { label: 'Pasivo', action: 'Invitar a evento', cls: 'bg-amber-50 text-amber-800 border-amber-200' };
@@ -214,7 +214,7 @@ function Toolbar({ form, progress, onCopy, onReset }) {
   );
 }
 
-function Banner({ form }) {
+export function Banner({ form }) {
   return (
     <div className="hero-gradient p-6 text-white sm:p-8">
       <div className="flex items-start justify-between gap-4">
@@ -246,7 +246,7 @@ const toneCls = {
 };
 const colsCls = { 1: '', 2: 'sm:grid-cols-2', 3: 'sm:grid-cols-3', 4: 'grid-cols-2 sm:grid-cols-4', 5: 'grid-cols-2 sm:grid-cols-5' };
 
-function Question({ n, q, value, onChange }) {
+export function Question({ n, q, value, onChange }) {
   const done = isAnswered(q, value);
   return (
     <fieldset
@@ -334,7 +334,7 @@ function Question({ n, q, value, onChange }) {
   );
 }
 
-function Choice({ type, name, checked, onChange, children, pill }) {
+export function Choice({ type, name, checked, onChange, children, pill }) {
   return (
     <label
       className={`flex cursor-pointer items-start gap-2 text-xs transition ${
@@ -349,7 +349,7 @@ function Choice({ type, name, checked, onChange, children, pill }) {
   );
 }
 
-function Nps({ value, onChange }) {
+export function Nps({ value, onChange }) {
   const info = npsInfo(value);
   const focusable = value ?? 0;
   // Radiogroup keyboard pattern: arrows move focus and select, Home/End jump to the ends.
@@ -400,7 +400,7 @@ function Nps({ value, onChange }) {
   );
 }
 
-function FormFooter() {
+export function FormFooter() {
   return (
     <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t-2 border-brand-800/20 pt-6 text-xs text-slate-600 sm:flex-row">
       <div className="flex items-center gap-3">

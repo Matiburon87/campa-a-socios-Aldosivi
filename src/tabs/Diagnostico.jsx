@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AlertTriangle, Calculator, CheckCircle2, Target, TrendingUp } from 'lucide-react';
 import { PageHero, SectionTitle } from '../components/ui.jsx';
 import { useCountUp } from '../hooks.js';
-import { CUOTA, INVERSION, META_ADHESION, RECUPERO_MENSUAL, SOCIOS_MORA, millones, problems, solutions } from '../data/content.js';
+import { CUOTA, INVERSION, META_ADHESION, RECUPERO_MENSUAL, REPORTE_DIC_2026, SOCIOS_MORA, millones, problems, solutions } from '../data/content.js';
 
 const ars = (n) => '$' + n.toLocaleString('es-AR');
 
@@ -20,8 +20,8 @@ export default function Diagnostico() {
   return (
     <div className="space-y-8">
       <PageHero
-        chip="Hallazgo estratégico principal"
-        title="1.200 socios activos con mora de 1 a 5 meses + 300 ex-socios objetivo"
+        chip="Reporte oficial · Fin de año 2026"
+        title="275 socios con +3 meses de deuda (9,36%) + 300 ex-socios objetivo"
         aside={
           <div className="min-w-[220px] rounded-2xl border-2 border-gold-400 bg-surface p-5 text-center text-ink shadow-md">
             <div className="text-[11px] font-bold uppercase tracking-wide text-slate-500">Recuperación mensual</div>
@@ -48,6 +48,47 @@ export default function Diagnostico() {
           </p>
         </div>
       </div>
+
+      <section className="card space-y-6 p-6 sm:p-8">
+        <SectionTitle
+          icon={TrendingUp}
+          title="Datos oficiales — Reporte de Socios Fin de año 2026"
+          subtitle="Evolución septiembre → diciembre 2026, canales de pago y morosidad por categoría."
+        />
+        <div className="grid gap-4 sm:grid-cols-4">
+          {REPORTE_DIC_2026.evolucion.map((e) => (
+            <div key={e.mes} className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+              <div className="text-[11px] font-bold uppercase tracking-wide text-slate-500">{e.mes}</div>
+              <div className="font-display text-2xl font-black text-ink">{e.socios.toLocaleString('es-AR')}</div>
+              <div className="text-xs font-semibold text-slate-600">{e.variacion}</div>
+            </div>
+          ))}
+        </div>
+        <div className="grid gap-6 md:grid-cols-2">
+          <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs">
+            <div className="font-bold text-ink">Canales de pago (Diciembre vs Septiembre)</div>
+            {REPORTE_DIC_2026.canales.map((c) => (
+              <div key={c.nombre} className="flex justify-between border-b border-slate-200/70 py-1.5 last:border-0">
+                <span className="font-medium text-slate-700">{c.nombre}</span>
+                <span className="font-bold text-ink">
+                  {c.dic} <span className="font-normal text-slate-500">({c.var})</span>
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="space-y-2 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs">
+            <div className="font-bold text-ink">Formas de pago (Diciembre vs Septiembre)</div>
+            {REPORTE_DIC_2026.formasPago.map((f) => (
+              <div key={f.nombre} className="flex justify-between border-b border-slate-200/70 py-1.5 last:border-0">
+                <span className="font-medium text-slate-700">{f.nombre}</span>
+                <span className="font-bold text-ink">
+                  {f.dic} <span className="font-normal text-slate-500">({f.var})</span>
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="card space-y-6 p-6 sm:p-8">
         <SectionTitle

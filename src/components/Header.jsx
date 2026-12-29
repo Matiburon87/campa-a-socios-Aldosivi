@@ -1,4 +1,4 @@
-import { ChevronRight, FileText } from 'lucide-react';
+import { ChevronRight, ExternalLink, FileText, LogOut } from 'lucide-react';
 import { LINKS } from '../data/content.js';
 import { useScrolled } from '../hooks.js';
 import { GROUPS, sectionById, sectionsOf } from '../navigation.js';
@@ -8,7 +8,7 @@ import ThemeToggle from './ThemeToggle.jsx';
  * Two-level navigation: the area (Inicio / Estrategia / Operación / Comunicación)
  * and, below it, the sections of the current area.
  */
-export default function Header({ active, onChange, onGroup, onPreload }) {
+export default function Header({ active, onChange, onGroup, onPreload, isDemoMode, onLogout }) {
   const scrolled = useScrolled(40);
   const current = sectionById(active);
   const siblings = sectionsOf(current.group);
@@ -57,18 +57,44 @@ export default function Header({ active, onChange, onGroup, onPreload }) {
           </a>
 
           <div className="flex items-center gap-2">
+            {isDemoMode && (
+              <span className="hidden rounded-full bg-amber-400/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-gold-300 ring-1 ring-gold-400/40 lg:inline-flex">
+                Modo Demo
+              </span>
+            )}
+            <a
+              href="#encuesta"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-ghost !px-3 !py-2 !text-xs"
+              title="Abrir web pública de encuestas"
+            >
+              <ExternalLink className="h-4 w-4 text-gold-400" />
+              <span className="hidden md:inline">Web Encuestas</span>
+            </a>
             <a href={LINKS.pdfExSocios} target="_blank" rel="noreferrer" className="btn-gold !px-3 !py-2 !text-xs" title="Manual PDF de recuperación de ex-socios">
               <FileText className="h-4 w-4" />
               <span className="hidden sm:inline">Manual PDF</span>
               <span className="sm:hidden">PDF</span>
             </a>
+            {onLogout && (
+              <button
+                type="button"
+                onClick={onLogout}
+                className="btn-ghost !px-2.5 !py-2 !text-xs"
+                title="Salir del panel administrador"
+              >
+                <LogOut className="h-4 w-4" />
+                <span className="hidden xl:inline">Salir</span>
+              </button>
+            )}
             <ThemeToggle />
           </div>
         </div>
 
         {/* Level 1: areas */}
         <nav className="border-t border-white/5 bg-brand-950/60" aria-label="Áreas">
-          <ul className="mx-auto grid max-w-7xl grid-cols-4 gap-1 px-2 py-1.5 sm:flex sm:px-6 lg:px-8">
+          <ul className="mx-auto grid max-w-7xl grid-cols-5 gap-1 px-2 py-1.5 sm:flex sm:px-6 lg:px-8">
             {GROUPS.map((g) => {
               const on = g.id === current.group;
               const Icon = g.icon;

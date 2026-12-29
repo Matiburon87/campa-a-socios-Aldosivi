@@ -57,6 +57,8 @@ function copyWithTextarea(text) {
   return ok;
 }
 
+export const useToast = () => useContext(ToastContext);
+
 export function useCopy() {
   const toast = useContext(ToastContext);
   return useCallback(
